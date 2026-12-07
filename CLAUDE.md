@@ -7,7 +7,7 @@ and early-career creators (Film, Animation, Design, Content Creation, Research).
 sign up and get their own portfolio at /<username>; visitors say why they're there and see
 only relevant work. Success = visitor reaches relevant work in under 3 clicks.
 (Started as a single-owner portfolio; became a platform in Dec 2026 at the owner's request,
-because the course project is a platform. The owner's own portfolio is /chenchen.)
+because the course project is a platform. The owner's own portfolio is /netchenchen (renamed from /chenchen on Dec 7).)
 
 ## Working rules
 - Owner is new to web dev (old C++ background). Explain steps in plain language.
