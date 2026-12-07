@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import SiteFooter from "@/components/SiteFooter";
-import SiteHeader from "@/components/SiteHeader";
-import { PROFILE } from "@/lib/profile";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,21 +17,17 @@ const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "https://portofoli-you.vercel.app";
 
-const DESCRIPTION = `${PROFILE.name}'s portfolio: ${PROFILE.intro} Pick why you're here and see only the work that matters to you.`;
+const DESCRIPTION =
+  "PortofoliYou: portfolios that adapt to who's looking. Visitors say why they're here (hiring, " +
+  "collaborating, research or just exploring) and see only the work that matters to them.";
 
-// Tab title, search result text and the preview shown when the link is shared
-// (WhatsApp, KakaoTalk, LinkedIn…). The preview image is opengraph-image.tsx.
+// Default tab title, description and link preview; each portfolio sets its own
+// in [username]/layout.tsx. The preview images are the opengraph-image files.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `PortofoliYou · ${PROFILE.name}`, template: "%s · PortofoliYou" },
+  title: { default: "PortofoliYou · Portfolios that adapt to who's looking", template: "%s · PortofoliYou" },
   description: DESCRIPTION,
-  openGraph: {
-    type: "website",
-    siteName: "PortofoliYou",
-    title: `PortofoliYou · ${PROFILE.name}`,
-    description: DESCRIPTION,
-    url: "/",
-  },
+  openGraph: { type: "website", siteName: "PortofoliYou", description: DESCRIPTION, url: "/" },
   twitter: { card: "summary_large_image" },
 };
 
@@ -45,9 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SiteHeader />
         {children}
-        <SiteFooter />
       </body>
     </html>
   );

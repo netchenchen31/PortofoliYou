@@ -8,17 +8,19 @@ import type { PurposeId } from "@/lib/purposes";
 // Detail page, so it can show the right panel and a working "Back" link.
 export default function ProjectCard({
   project,
+  username,
   purpose,
   categories = [],
 }: {
   project: Project;
+  username: string; // whose portfolio this card is shown in
   purpose?: PurposeId;
   categories?: Category[];
 }) {
   const query = new URLSearchParams();
   if (purpose) query.set("purpose", purpose);
   categories.forEach((c) => query.append("category", c));
-  const href = `/projects/${project.id}${query.size ? `?${query}` : ""}`;
+  const href = `/${username}/projects/${project.id}${query.size ? `?${query}` : ""}`;
 
   const tags = [...project.category, ...(project.tags ?? [])];
 

@@ -16,16 +16,17 @@ export function findPurpose(id: unknown) {
   return PURPOSES.find((p) => p.id === id);
 }
 
-// Where each Home card leads.
+// Where each card on a portfolio's home leads (inside /<username>).
 // Hiring & collaborator → pick a category first (/interests).
 // Academic → straight to Research projects. Explore → straight to everything.
-export function purposeHref(id: PurposeId) {
+export function purposeHref(username: string, id: PurposeId) {
+  const base = `/${username}`;
   switch (id) {
     case "academic":
-      return { pathname: "/projects", query: { purpose: id, category: "Research" satisfies Category } };
+      return { pathname: `${base}/projects`, query: { purpose: id, category: "Research" satisfies Category } };
     case "explore":
-      return { pathname: "/projects", query: { purpose: id } };
+      return { pathname: `${base}/projects`, query: { purpose: id } };
     default:
-      return { pathname: "/interests", query: { purpose: id } };
+      return { pathname: `${base}/interests`, query: { purpose: id } };
   }
 }

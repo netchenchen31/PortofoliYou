@@ -2,9 +2,12 @@
 
 # PortofoliYou — project notes
 
-Solo university project: a multidisciplinary portfolio (Film, Animation, Design,
-Content Creation, Research) where visitors pick a category and see only relevant
-work. Success = visitor reaches relevant work in under 3 clicks.
+Solo university project: PortofoliYou, a portfolio PLATFORM for multidisciplinary students
+and early-career creators (Film, Animation, Design, Content Creation, Research). Anyone can
+sign up and get their own portfolio at /<username>; visitors say why they're there and see
+only relevant work. Success = visitor reaches relevant work in under 3 clicks.
+(Started as a single-owner portfolio; became a platform in Dec 2026 at the owner's request,
+because the course project is a platform. The owner's own portfolio is /chenchen.)
 
 ## Working rules
 - Owner is new to web dev (old C++ background). Explain steps in plain language.
@@ -12,8 +15,9 @@ work. Success = visitor reaches relevant work in under 3 clicks.
 - Check in before big structural decisions.
 - Do not build anything outside the scope below. If asked for something out of scope,
   flag it and ask for confirmation first.
-- Explicitly excluded: AI recommendations, visitor accounts, payment, real-time chat,
-  multi-admin, complex analytics, file-upload media storage, multi-language.
+- Explicitly excluded: AI recommendations, payment, real-time chat, complex analytics,
+  file-upload media storage (images/videos are links), multi-language (planned, not built).
+  User accounts ARE in scope now: email + password sign-up, one profile per account.
 - Privacy: store only the fields in `supabase/schema.sql`; no visitor tracking.
 
 ## Stack
@@ -23,13 +27,20 @@ Next.js (App Router, TypeScript, `src/`) · Tailwind CSS · Supabase (Postgres +
 - `supabase/schema.sql` — database tables + access rules (run in Supabase SQL Editor).
 - `src/lib/types.ts` — TypeScript shapes matching the tables. Keep in sync with schema.
 - `src/app/` — pages (one folder per route).
-- `src/lib/profile.ts` — owner's name, bio, skills, experience, education, CV link, footer email/social links (not in DB).
+- `src/lib/profiles.ts` — reads portfolio profiles (table `profiles`: name, bio, skills, experience,
+  education, links…). Users edit their profile in the dashboard.
+- Routes: `src/app/(platform)/` = platform home, login, signup, onboarding, dashboard;
+  `src/app/[username]/` = one portfolio (home, interests, projects, detail, about, contact).
+  Old single-portfolio URLs (/projects, /about, /admin…) redirect in `next.config.ts`.
 - `next.config.ts` — security headers; Contact has a hidden spam-trap field + length limits (DB mirror: `supabase/updates/002_contact_limits.sql`).
 - `src/lib/projects.ts` — reads projects from Supabase (`src/lib/supabase.ts` = connection).
-- `src/app/admin/` — login, dashboard, project form; `src/lib/supabase-server.ts` = logged-in connection + `requireAdmin()`; `src/proxy.ts` guards `/admin`.
-- `supabase/updates/` — numbered SQL changes for an existing database (run once each, in order);
-  `schema.sql` always holds the full current table for a fresh project.
-- `supabase/seed.sql` — optional sample projects (thumbnails in `public/dummy/`).
+- `src/app/(platform)/dashboard/` — actions, project + profile forms; `src/lib/supabase-server.ts` =
+  logged-in connection + `requireUser()` / `requireProfile()`; `src/proxy.ts` guards dashboard/onboarding.
+- Every project and contact message has an `owner_id`; database rules (RLS, `updates/003_platform.sql`)
+  let users change only their own profile/projects and read only messages sent to them.
+- `supabase/updates/` — numbered SQL changes for an existing database (run once each, in order).
+  `schema.sql` covers up to update 002; a fresh project runs `schema.sql` then `updates/003_platform.sql`.
+- `supabase/seed.sql` — old single-owner sample projects (pre-platform; needs an owner_id now).
 - Env vars (see `.env.example`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
   They are baked in at build time, so Vercel must redeploy after they change.
 
@@ -45,17 +56,20 @@ Next.js (App Router, TypeScript, `src/`) · Tailwind CSS · Supabase (Postgres +
   show thumbnail only. Not-found state with link back to Projects.
 - About: profile, skills, experience, education, CV download link.
 - Contact: name/email/message required (inline errors); success confirmation; no email sent.
-- Admin Login (Supabase Auth, single account) → Admin Dashboard: project add/edit/delete
+- Platform home (/): what PortofoliYou is, how it works, list of portfolios, sign-up.
+- Sign up → onboarding (username + basics) → Dashboard: own projects add/edit/delete
   (confirm before delete: "Are you sure you want to delete this project? This can't be
-  undone."), toggle featured, read-only contact submissions. Save blocked if title,
-  category, or description empty. All admin routes require a session.
+  undone."), toggle featured, edit profile, read-only messages sent to them. Save blocked if
+  title, category, or description empty. All dashboard routes require a session.
 
 ## Phases
 1. Setup: project, schema ✅
 2. UI screens with dummy data (no database yet) ✅
-3+. Connect Supabase, admin, deploy checks
+3. Connect Supabase, admin, deploy checks ✅
+4. Platform: accounts, per-user portfolios and dashboards (branch `platform`)
 
 ## Completion proof
 1. Home → select "Animation" → Projects shows only Animation-tagged projects (incl. multi-tagged).
-2. Submit Contact form → confirmation shown → entry visible in Admin Dashboard.
-3. Admin edits a title → appears on public Projects + Project Detail without redeploy.
+2. Submit Contact form → confirmation shown → entry visible in that owner's Dashboard.
+3. Owner edits a title → appears on public Projects + Project Detail without redeploy.
+4. A new visitor signs up, picks a username and has a working portfolio at /<username>.

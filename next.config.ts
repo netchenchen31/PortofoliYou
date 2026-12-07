@@ -21,6 +21,19 @@ const nextConfig: NextConfig = {
   headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Old single-portfolio addresses (shared before the platform existed) keep
+  // working: they now lead to the first portfolio, /chenchen.
+  redirects() {
+    return [
+      { source: "/projects/:path*", destination: "/chenchen/projects/:path*", permanent: false },
+      { source: "/projects", destination: "/chenchen/projects", permanent: false },
+      { source: "/interests", destination: "/chenchen/interests", permanent: false },
+      { source: "/about", destination: "/chenchen/about", permanent: false },
+      { source: "/contact", destination: "/chenchen/contact", permanent: false },
+      { source: "/admin/:path*", destination: "/dashboard", permanent: false },
+      { source: "/admin", destination: "/dashboard", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;
