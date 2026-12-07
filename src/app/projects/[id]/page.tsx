@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -14,10 +15,22 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { getProject } from "@/lib/projects";
+import { getProject, getProjects } from "@/lib/projects";
 import { toEmbedUrl } from "@/lib/media";
 import { findPurpose, type PurposeId } from "@/lib/purposes";
-import type { Project } from "@/lib/types";
+import { CATEGORIES, type Category, type Project } from "@/lib/types";
+
+// Tab title + link preview for this project (its own title, summary and thumbnail)
+export async function generateMetadata({ params }: PageProps<"/projects/[id]">): Promise<Metadata> {
+  const project = await getProject((await params).id);
+  if (!project) return { title: "Project not found" };
+  const description = project.tagline || project.description;
+  return {
+    title: project.title,
+    description,
+    openGraph: { title: project.title, description, images: [project.thumbnail] },
+  };
+}
 
 // Project Detail screen: /projects/<id>?purpose=…
 // The side panel changes with the visitor's purpose:
@@ -41,6 +54,15 @@ export default async function ProjectDetailPage({ params, searchParams }: PagePr
   const back = new URLSearchParams();
   if (purpose) back.set("purpose", purpose.id);
   [category ?? []].flat().forEach((c) => back.append("category", c));
+
+  // "Next project": the one after this in the same list the visitor came
+  // from (same categories, newest first), going round to the start at the end
+  const chosen = [category ?? []]
+    .flat()
+    .filter((c): c is Category => (CATEGORIES as readonly string[]).includes(c));
+  const list = await getProjects(chosen);
+  const here = list.findIndex((p) => p.id === project.id);
+  const next = list.length > 1 ? list[(here + 1) % list.length] : null;
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-10 sm:px-8">
@@ -112,6 +134,22 @@ export default async function ProjectDetailPage({ params, searchParams }: PagePr
           )}
         </div>
       </div>
+
+      {next && (
+        <Link
+          href={`/projects/${next.id}${back.size ? `?${back}` : ""}`}
+          className="group mt-6 flex items-center gap-4 rounded-xl bg-white p-4 ring-1 ring-stone-200 transition hover:shadow-lg dark:bg-stone-900 dark:ring-stone-800"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={next.thumbnail} alt="" className="aspect-video w-28 shrink-0 rounded-md object-cover sm:w-40" />
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="text-xs font-medium tracking-widest text-stone-500 uppercase dark:text-stone-400">Next project</span>
+            <span className="truncate text-lg font-semibold">{next.title}</span>
+            <span className="line-clamp-1 text-sm text-stone-600 dark:text-stone-400">{next.tagline || next.description}</span>
+          </div>
+          <ArrowRight aria-hidden className="h-5 w-5 shrink-0 transition group-hover:translate-x-1" />
+        </Link>
+      )}
     </main>
   );
 }

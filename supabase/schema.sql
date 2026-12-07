@@ -59,10 +59,13 @@ create index projects_category_idx on public.projects using gin (category);
 create table public.contact_submissions (
   id uuid primary key default gen_random_uuid(),
 
-  name         text not null check (length(trim(name)) > 0),
-  email        text not null check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
-  project_type text,
-  message      text not null check (length(trim(message)) > 0),
+  name         text not null check (length(trim(name)) > 0 and length(name) <= 100),
+  email        text not null check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and length(email) <= 254),
+  project_type text check (
+    project_type is null
+    or project_type in ('Film', 'Animation', 'Design', 'Content Creation', 'Research', 'Other')
+  ),
+  message      text not null check (length(trim(message)) > 0 and length(message) <= 5000),
 
   submitted_at timestamptz not null default now()  -- filled in automatically
 );

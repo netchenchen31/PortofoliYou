@@ -43,15 +43,20 @@ export default function ContactForm() {
     // noValidate: use our own friendly messages instead of the browser's pop-ups.
     // key: refills the fields with what was typed after an error.
     <form key={JSON.stringify(state.values)} action={formAction} noValidate className="flex flex-col gap-5">
+      {/* Spam trap for bots: hidden from people and screen readers, so only bots fill it in */}
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="name" className="font-medium">Name *</label>
-        <input id="name" name="name" defaultValue={state.values.name} autoComplete="name" className={`${input} ${border("name")}`} {...a11y("name")} />
+        <input id="name" name="name" maxLength={100} defaultValue={state.values.name} autoComplete="name" className={`${input} ${border("name")}`} {...a11y("name")} />
         {error("name")}
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="email" className="font-medium">Email *</label>
-        <input id="email" name="email" type="email" defaultValue={state.values.email} autoComplete="email" className={`${input} ${border("email")}`} {...a11y("email")} />
+        <input id="email" name="email" type="email" maxLength={254} defaultValue={state.values.email} autoComplete="email" className={`${input} ${border("email")}`} {...a11y("email")} />
         {error("email")}
       </div>
 
@@ -70,7 +75,7 @@ export default function ContactForm() {
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="message" className="font-medium">Message *</label>
-        <textarea id="message" name="message" rows={6} defaultValue={state.values.message} className={`${input} ${border("message")}`} {...a11y("message")} />
+        <textarea id="message" name="message" rows={6} maxLength={5000} defaultValue={state.values.message} className={`${input} ${border("message")}`} {...a11y("message")} />
         {error("message")}
       </div>
 

@@ -6,7 +6,7 @@ import { CATEGORY_ICONS } from "@/components/icons";
 import { CATEGORIES } from "@/lib/types";
 import { findPurpose } from "@/lib/purposes";
 
-export const metadata: Metadata = { title: "Choose a type of work · PortofoliYou" };
+export const metadata: Metadata = { title: "Choose a type of work" };
 
 // Step 2 (hiring & collaborator): "What type of work are you interested in?"
 // One tap on a card opens the matching projects — no extra "Show" button.

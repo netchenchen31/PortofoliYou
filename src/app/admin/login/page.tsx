@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LoginForm from "./LoginForm";
 
-export const metadata: Metadata = { title: "Admin login · PortofoliYou" };
+export const metadata: Metadata = { title: "Admin login" };
 
 export default async function AdminLoginPage({ searchParams }: PageProps<"/admin/login">) {
   const { error } = await searchParams;

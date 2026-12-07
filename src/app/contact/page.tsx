@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BriefcaseBusiness, GraduationCap, Users, type LucideIcon } from "lucide-react";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = { title: "Contact · PortofoliYou" };
+export const metadata: Metadata = { title: "Contact" };
 
 // Short hints so visitors know what to include (match the Home purposes)
 const HINTS: { icon: LucideIcon; title: string; text: string }[] = [

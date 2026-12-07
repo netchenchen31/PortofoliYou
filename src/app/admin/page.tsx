@@ -6,7 +6,7 @@ import { setFeatured, signOut } from "./actions";
 import DeleteButton from "./DeleteButton";
 import { primaryButton, secondaryButton } from "./ui";
 
-export const metadata: Metadata = { title: "Admin · PortofoliYou" };
+export const metadata: Metadata = { title: "Admin" };
 
 // Admin Dashboard: manage projects + read contact messages.
 export default async function AdminDashboard({ searchParams }: PageProps<"/admin">) {

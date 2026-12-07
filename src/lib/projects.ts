@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { connection } from "next/server";
 import { supabase } from "./supabase";
 import type { Category, Project } from "./types";
@@ -37,8 +38,10 @@ export async function getFeaturedProjects(): Promise<Project[]> {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// One project by id, or null if it doesn't exist
-export async function getProject(id: string): Promise<Project | null> {
+// One project by id, or null if it doesn't exist.
+// cache(): the page and its link preview ask for the same project in one
+// visit; this makes that a single database call.
+export const getProject = cache(async (id: string): Promise<Project | null> => {
   await connection();
   if (!UUID.test(id)) return null; // not even a valid id → not found
   const { data, error } = await supabase()
@@ -48,4 +51,4 @@ export async function getProject(id: string): Promise<Project | null> {
     .maybeSingle();
   if (error) throw new Error(`Could not load project: ${error.message}`);
   return data as Project | null;
-}
+});

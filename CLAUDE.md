@@ -23,7 +23,8 @@ Next.js (App Router, TypeScript, `src/`) · Tailwind CSS · Supabase (Postgres +
 - `supabase/schema.sql` — database tables + access rules (run in Supabase SQL Editor).
 - `src/lib/types.ts` — TypeScript shapes matching the tables. Keep in sync with schema.
 - `src/app/` — pages (one folder per route).
-- `src/lib/profile.ts` — owner's name, bio, skills, experience, education, CV link (not in DB).
+- `src/lib/profile.ts` — owner's name, bio, skills, experience, education, CV link, footer email/social links (not in DB).
+- `next.config.ts` — security headers; Contact has a hidden spam-trap field + length limits (DB mirror: `supabase/updates/002_contact_limits.sql`).
 - `src/lib/projects.ts` — reads projects from Supabase (`src/lib/supabase.ts` = connection).
 - `src/app/admin/` — login, dashboard, project form; `src/lib/supabase-server.ts` = logged-in connection + `requireAdmin()`; `src/proxy.ts` guards `/admin`.
 - `supabase/updates/` — numbered SQL changes for an existing database (run once each, in order);

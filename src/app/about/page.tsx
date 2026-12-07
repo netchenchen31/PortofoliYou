@@ -4,7 +4,7 @@ import { ArrowRight, BriefcaseBusiness, Download, GraduationCap, Sparkles, type 
 import Avatar from "@/components/Avatar";
 import { PROFILE } from "@/lib/profile";
 
-export const metadata: Metadata = { title: "About · PortofoliYou" };
+export const metadata: Metadata = { title: "About" };
 
 // About screen: profile, skills, experience, education, CV download link.
 // All text comes from src/lib/profile.ts.

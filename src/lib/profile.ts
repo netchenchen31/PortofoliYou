@@ -47,6 +47,16 @@ export const PROFILE = {
   // Link to your CV, e.g. a Google Drive "Anyone with the link" PDF.
   // Leave as null to show "CV coming soon" instead of the download button.
   cvUrl: null as string | null,
+
+  // Shown in the footer on every page. Fill in the ones you use; any left as
+  // null are hidden. Write full links, e.g. "https://instagram.com/yourname".
+  email: null as string | null, // e.g. "you@example.com"
+  links: [
+    { label: "Instagram", url: null as string | null },
+    { label: "LinkedIn", url: null as string | null },
+    { label: "YouTube", url: null as string | null },
+    { label: "Behance", url: null as string | null },
+  ],
 };
 
 // "Your Name" → "YN" (used when there's no photo)
