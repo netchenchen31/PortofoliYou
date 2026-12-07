@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
 import { PURPOSE_ICONS } from "@/components/icons";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -48,16 +47,6 @@ export default async function PortfolioHome({ params }: PageProps<"/[username]">
                 </Link>
               );
             })}
-          </div>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <p className="text-sm text-stone-500 dark:text-stone-400">
-              Same work.
-              <br />
-              Different perspectives.
-            </p>
-            <Link href={purposeHref(profile.username, "explore")} className="flex items-center gap-2 font-medium hover:underline">
-              Let&apos;s begin <ArrowRight aria-hidden className="h-4 w-4" />
-            </Link>
           </div>
         </section>
 
