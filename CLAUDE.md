@@ -69,7 +69,7 @@ Next.js (App Router, TypeScript, `src/`) · Tailwind CSS · Supabase (Postgres +
 1. Setup: project, schema ✅
 2. UI screens with dummy data (no database yet) ✅
 3. Connect Supabase, admin, deploy checks ✅
-4. Platform: accounts, per-user portfolios and dashboards (branch `platform`)
+4. Platform: accounts, per-user portfolios and dashboards, image uploads ✅ (live since Dec 7, 2026)
 
 ## Completion proof
 1. Home → select "Animation" → Projects shows only Animation-tagged projects (incl. multi-tagged).
