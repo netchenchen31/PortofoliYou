@@ -24,7 +24,8 @@ export default async function AboutPage({ params }: PageProps<"/[username]/about
           <p className="text-lg text-stone-600 dark:text-stone-400">{profile.headline}</p>
           <p className="max-w-2xl leading-relaxed text-stone-700 dark:text-stone-300">{profile.bio}</p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-            {profile.cv_url ? (
+            {/* No CV link yet → no button at all */}
+            {profile.cv_url && (
               <a
                 href={profile.cv_url}
                 target="_blank"
@@ -33,10 +34,6 @@ export default async function AboutPage({ params }: PageProps<"/[username]/about
               >
                 <Download aria-hidden className="h-4 w-4" /> Download CV
               </a>
-            ) : (
-              <span className="rounded-lg bg-stone-200/70 px-4 py-2.5 text-sm text-stone-600 dark:bg-stone-800 dark:text-stone-400">
-                CV coming soon
-              </span>
             )}
             <Link href={`/${profile.username}/contact`} className="flex items-center gap-1.5 font-medium hover:underline">
               Get in touch <ArrowRight aria-hidden className="h-4 w-4" />
