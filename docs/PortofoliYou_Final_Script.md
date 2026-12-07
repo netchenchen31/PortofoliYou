@@ -138,7 +138,7 @@ They can add, edit and delete projects, mark projects as featured for their home
 
 For images, they can upload directly from their computer: JPG, PNG, WebP or GIF up to five megabytes. The preview appears immediately.
 
-There are safety checks too: delete asks for confirmation, and you can't save a project without a title, category and description.
+And when creators look at their own portfolio while logged in, the site recognises them and shows a small bar with an "Edit this project" button. Visitors never see it. There are safety checks too: delete asks for confirmation, and you can't save a project without a title, category and description.
 
 ## Slide 15 — Everything in scope is built and tested
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PortfolioFooter from "@/components/PortfolioFooter";
+import OwnerBar from "@/components/OwnerBar";
 import PortfolioHeader from "@/components/PortfolioHeader";
 import { getProfile, shortName } from "@/lib/profiles";
 
@@ -23,6 +24,7 @@ export default async function PortfolioLayout({ children, params }: LayoutProps<
   if (!profile) notFound();
   return (
     <>
+      <OwnerBar ownerId={profile.id} username={profile.username} />
       <PortfolioHeader profile={profile} />
       {children}
       <PortfolioFooter profile={profile} />

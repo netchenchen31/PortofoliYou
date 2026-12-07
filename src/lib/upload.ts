@@ -1,6 +1,6 @@
 "use client";
 
-import { createBrowserClient } from "@supabase/ssr";
+import { browserClient } from "./supabase-browser";
 
 // Uploading images from the dashboard straight to Supabase Storage (bucket
 // "media", see supabase/updates/004_image_uploads.sql). Runs in the browser
@@ -10,15 +10,6 @@ import { createBrowserClient } from "@supabase/ssr";
 export const MAX_IMAGE_MB = 5;
 const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
 export const ACCEPT = Object.keys(TYPES).join(",");
-
-let client: ReturnType<typeof createBrowserClient> | null = null;
-function browserClient() {
-  client ??= createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  );
-  return client;
-}
 
 // Uploads one image into the user's folder and returns its public web address.
 // Throws an Error with a friendly message if the file isn't allowed or the upload fails.

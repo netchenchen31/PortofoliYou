@@ -48,6 +48,9 @@ Next.js (App Router, TypeScript, `src/`) · Tailwind CSS · Supabase (Postgres +
   They are baked in at build time, so Vercel must redeploy after they change.
 
 ## Screens & logic (summary)
+- Owner bar (`src/components/OwnerBar.tsx`): a logged-in creator viewing their own portfolio sees
+  "This is your portfolio" + Edit this project / Edit profile / Dashboard. Browser-only check of
+  their own login cookie; visitors see nothing and nothing is tracked.
 - Visitor flow (owner's redesign): Home "What brings you here?" → hiring/collaborator pick ONE
   category on `/interests` — one tap opens `/projects?purpose=…&category=…` (no "Show" button;
   "Other" = all; newest first; "Edit selection" goes back).

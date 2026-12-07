@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The final-report slide generator (a Node script, not part of the site)
+    "docs/**",
   ]),
 ]);
 

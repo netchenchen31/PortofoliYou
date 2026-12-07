@@ -374,14 +374,14 @@ Usernames are checked, so nobody can take a word the site itself uses, like "log
   await shot(s, "dashboard.png", 0.55, 1.3, 4.6, 2.875, "Projects, featured toggle, edit / delete, messages");
   await shot(s, "upload.png", 5.45, 1.3, 4.0, 2.5, "Upload image: preview right away");
   bullets(s, [
-    "Delete asks first: \"This can't be undone.\"",
-    "Save is blocked if title, category or description is empty",
+    "On their own portfolio, creators see an Edit bar (visitors don't)",
+    "Delete asks first; save is blocked if title, category or description is empty",
     "Edit profile: bio, skills, experience, education, CV, links",
   ], 5.45, 4.15, 4.05, 0.95, 11.5);
   s.addNotes(`In the dashboard, a creator manages everything without code.
 They can add, edit and delete projects, mark projects as featured for their home page, and read messages that visitors sent them.
 For images, they can upload directly from their computer: JPG, PNG, WebP or GIF up to five megabytes. The preview appears immediately.
-There are safety checks too: delete asks for confirmation, and you can't save a project without a title, category and description.`);
+And when creators look at their own portfolio while logged in, the site recognises them and shows a small bar with an "Edit this project" button. Visitors never see it. There are safety checks too: delete asks for confirmation, and you can't save a project without a title, category and description.`);
 
   // 13. Implemented features table
   s = pres.addSlide({ masterName: "Content", sectionTitle: S2 });
@@ -393,7 +393,7 @@ There are safety checks too: delete asks for confirmation, and you can't save a 
     ["Project detail", "Recruiter / collaborator panels, video embed, gallery, next project, not-found page", "Live"],
     ["About & Contact", "Profile, skills, experience, education, CV; form with inline errors and confirmation", "Live"],
     ["Accounts", "Sign up, log in, log out, onboarding with username rules", "Live"],
-    ["Dashboard", "Add / edit / delete / feature projects, edit profile, read messages", "Live"],
+    ["Dashboard", "Add / edit / delete / feature projects, edit profile, read messages; owner-only edit bar on the portfolio", "Live"],
     ["Media", "Image uploads (5 MB, own folder) or links; video by YouTube / Vimeo / Drive link", "Live"],
     ["Quality", "Mobile layout, dark mode, loading screens, 404, link previews, favicon", "Live"],
   ];
