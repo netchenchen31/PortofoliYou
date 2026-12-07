@@ -8,13 +8,14 @@ import { startTransition, useActionState } from "react";
 import type { Profile, TimelineItem } from "@/lib/types";
 import { createProfile, saveProfile } from "./profile-actions";
 import { emptyProfileFormState, LINK_LABELS, type ProfileField } from "./state";
+import { ImageInput } from "./ImageInputs";
 import { inputClass, primaryButton, secondaryButton } from "./ui";
 
 // timeline items → "Title | Place | Period | Detail" lines (the format the box expects)
 const toLines = (items: TimelineItem[] = []) =>
   items.map((i) => [i.title, i.place, i.period ?? "", i.detail ?? ""].join(" | ").replace(/( \| )+$/, "")).join("\n");
 
-export default function ProfileForm({ mode, profile }: { mode: "create" | "edit"; profile?: Profile }) {
+export default function ProfileForm({ mode, profile, userId }: { mode: "create" | "edit"; profile?: Profile; userId: string }) {
   const [state, formAction, pending] = useActionState(mode === "create" ? createProfile : saveProfile, emptyProfileFormState);
   const errors = state.errors;
   const full = mode === "edit";
@@ -97,12 +98,12 @@ export default function ProfileForm({ mode, profile }: { mode: "create" | "edit"
           </Field>
 
           <Section title="Images & files" />
-          <Field label="Profile photo link" htmlFor="photo_url" hint="Leave empty to show your initials.">
-            <input id="photo_url" name="photo_url" type="url" placeholder="https://…" defaultValue={profile?.photo_url ?? ""} {...invalid("photo_url")} />
+          <Field label="Profile photo" htmlFor="photo_url" hint="Leave empty to show your initials.">
+            <ImageInput id="photo_url" name="photo_url" userId={userId} defaultValue={profile?.photo_url} invalid={!!errors.photo_url} />
             {error("photo_url")}
           </Field>
-          <Field label="Home background photo link" htmlFor="hero_url" hint="The big photo behind “Hi, I'm …”. Leave empty for a plain warm background.">
-            <input id="hero_url" name="hero_url" type="url" placeholder="https://…" defaultValue={profile?.hero_url ?? ""} {...invalid("hero_url")} />
+          <Field label="Home background photo" htmlFor="hero_url" hint="The big photo behind “Hi, I'm …”. Leave empty for a plain warm background.">
+            <ImageInput id="hero_url" name="hero_url" userId={userId} defaultValue={profile?.hero_url} invalid={!!errors.hero_url} />
             {error("hero_url")}
           </Field>
           <Field label="CV link" htmlFor="cv_url" hint="e.g. a Google Drive PDF shared as “Anyone with the link”. Remove your address and phone number first!">

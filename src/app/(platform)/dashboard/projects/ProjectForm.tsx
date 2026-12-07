@@ -7,9 +7,10 @@ import { startTransition, useActionState } from "react";
 import { CATEGORIES, type Project } from "@/lib/types";
 import { saveProject } from "../actions";
 import { emptyProjectFormState, type ProjectField } from "../state";
+import { ImageInput, ImageListInput } from "../ImageInputs";
 import { inputClass, primaryButton, secondaryButton } from "../ui";
 
-export default function ProjectForm({ project }: { project?: Project }) {
+export default function ProjectForm({ project, userId }: { project?: Project; userId: string }) {
   const [state, formAction, pending] = useActionState(saveProject, emptyProjectFormState);
   const errors = state.errors;
 
@@ -82,9 +83,8 @@ export default function ProjectForm({ project }: { project?: Project }) {
 
       <Section title="Media" />
 
-      <Field label="Thumbnail image link *" htmlFor="thumbnail"
-        hint="A direct link to an image (ends in .jpg / .png / .webp), e.g. from your website or an image host.">
-        <input id="thumbnail" name="thumbnail" type="url" placeholder="https://…" defaultValue={project?.thumbnail} {...invalid("thumbnail")} />
+      <Field label="Thumbnail image *" htmlFor="thumbnail" hint="Shown on project cards and when the video can't be played.">
+        <ImageInput id="thumbnail" name="thumbnail" userId={userId} defaultValue={project?.thumbnail} invalid={!!errors.thumbnail} />
         {error("thumbnail")}
       </Field>
 
@@ -95,9 +95,8 @@ export default function ProjectForm({ project }: { project?: Project }) {
         {error("final_result_media_url")}
       </Field>
 
-      <Field label="Gallery images" htmlFor="gallery" hint="Stills shown under the video. One image link per line.">
-        <textarea id="gallery" name="gallery" rows={3} placeholder={"https://…\nhttps://…"}
-          defaultValue={(project?.gallery ?? []).join("\n")} {...invalid("gallery")} />
+      <Field label="Gallery images" htmlFor="gallery" hint="Stills shown under the video.">
+        <ImageListInput id="gallery" name="gallery" userId={userId} defaultValue={project?.gallery} invalid={!!errors.gallery} />
         {error("gallery")}
       </Field>
 
@@ -117,9 +116,8 @@ export default function ProjectForm({ project }: { project?: Project }) {
           defaultValue={project?.creative_process ?? ""} {...invalid("creative_process")} />
       </Field>
 
-      <Field label="Creative process images" htmlFor="process_images" hint="Sketches, storyboards, behind the scenes. One image link per line.">
-        <textarea id="process_images" name="process_images" rows={3} placeholder={"https://…\nhttps://…"}
-          defaultValue={(project?.process_images ?? []).join("\n")} {...invalid("process_images")} />
+      <Field label="Creative process images" htmlFor="process_images" hint="Sketches, storyboards, behind the scenes.">
+        <ImageListInput id="process_images" name="process_images" userId={userId} defaultValue={project?.process_images} invalid={!!errors.process_images} />
         {error("process_images")}
       </Field>
 

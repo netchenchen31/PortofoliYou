@@ -20,7 +20,7 @@ export default async function OnboardingPage() {
           Choose your address and introduce yourself. You can add your bio, experience and links later.
         </p>
       </div>
-      <ProfileForm mode="create" />
+      <ProfileForm mode="create" userId={user.id} />
     </main>
   );
 }

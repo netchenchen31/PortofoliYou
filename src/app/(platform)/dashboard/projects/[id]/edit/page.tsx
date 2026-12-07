@@ -22,7 +22,7 @@ export default async function EditProjectPage({ params }: PageProps<"/dashboard/
       {data ? (
         <>
           <h1 className="text-3xl font-bold">Edit project</h1>
-          <ProjectForm project={data as Project} />
+          <ProjectForm project={data as Project} userId={profile.id} />
         </>
       ) : (
         <>

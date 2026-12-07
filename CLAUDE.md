@@ -16,7 +16,10 @@ because the course project is a platform. The owner's own portfolio is /chenchen
 - Do not build anything outside the scope below. If asked for something out of scope,
   flag it and ask for confirmation first.
 - Explicitly excluded: AI recommendations, payment, real-time chat, complex analytics,
-  file-upload media storage (images/videos are links), multi-language (planned, not built).
+  video uploads (videos are YouTube/Vimeo/Drive links), multi-language (planned, not built).
+  Image uploads ARE in scope (Dec 2026, owner's request): Supabase Storage bucket `media`,
+  5 MB, JPG/PNG/WebP/GIF, each user writes only to their own folder (`updates/004_image_uploads.sql`,
+  `src/lib/upload.ts`, `dashboard/ImageInputs.tsx`); pasting an image link still works.
   User accounts ARE in scope now: email + password sign-up, one profile per account.
 - Privacy: store only the fields in `supabase/schema.sql`; no visitor tracking.
 
