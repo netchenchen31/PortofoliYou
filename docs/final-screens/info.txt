@@ -1,0 +1,26 @@
+Live site: https://portofoli-you.vercel.app  (captured 2026-12-07)
+
+NOTE: /chenchen returns the 404 page on the live site. The only portfolio
+listed is /netchenchen, so every portfolio screenshot here was taken on
+/netchenchen/... instead.
+
+Projects on /netchenchen/projects?purpose=explore (in page order)
+Categories = Film / Animation / Design / Content Creation / Research;
+the other labels on each card are free-form tags.
+
+1. 4:32                    categories: Film       tags: Short Film, Micro Flim, Student Film (2026)
+2. The Human Touch vs. AI  categories: Research   tags: Conference Paper, ICCT 2026, Hybrid Cinema (2026)
+3. TO/DAY                  categories: Film       tags: AI Film, Short Film, Sci-Fi, Generative AI, KlingAI, Higgsfield (2026)
+4. Rabbie                  categories: Animation, Design   tags: Character Design, Expression Sheet, Environment Concept (2023)
+5. Returner of Ancestor    categories: Animation  tags: 3D Short Animation, Unreal Engine, Team Project (2023)
+6. The Garlic Family       categories: Animation, Design   tags: Character Design, Turnaround, Expression Sheet (2023)
+7. Hornbill Bird           categories: Animation, Design   tags: Character Design, Turnaround, Prop Design (2022)
+
+Total: 7 projects
+
+Detail screenshots use the first Film card: "4:32"
+(/netchenchen/projects/38f04144-b60a-400a-9a60-501449235e40)
+
+Portfolios on PortofoliYou (platform home):
+- Nethania Chenliasari Lovpinna (/netchenchen), "Hybrid filmmaker · Animator · Illustrator · Researcher"
+Total: 1
