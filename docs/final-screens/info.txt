@@ -24,3 +24,28 @@ Detail screenshots use the first Film card: "4:32"
 Portfolios on PortofoliYou (platform home):
 - Nethania Chenliasari Lovpinna (/netchenchen), "Hybrid filmmaker · Animator · Illustrator · Researcher"
 Total: 1
+
+Retake 2 (2026-12-07)
+Retook all screenshots on the live site with Supabase storage and YouTube
+reachable. New files: list-animation.png, detail-hiring-432.png.
+Detail screenshots (detail-hiring / detail-collab / mobile-detail) now use
+"TO/DAY" (/netchenchen/projects/fc9b68f5-24ad-49e9-ae1a-1790f9007cc4);
+detail-hiring-432.png uses "4:32" (/netchenchen/projects/38f04144-b60a-400a-9a60-501449235e40).
+
+Loads now:
+- All uploaded images (host: *.supabase.co storage) – avatar, Research paper
+  thumbnail, Animation/Design project images.
+- YouTube video embeds (host: www.youtube-nocookie.com) – the player with the
+  video's poster frame shows on TO/DAY and 4:32 detail pages.
+
+Still not loading (blank/broken image box in the screenshot):
+- 4:32 thumbnail      https://img.youtube.com/vi/inA2hun0zkw/maxresdefault.jpg  (host: img.youtube.com)
+- TO/DAY thumbnail    https://img.youtube.com/vi/F_LDp-jv7I4/maxresdefault.jpg  (host: img.youtube.com)
+  Affected: portfolio-home, list-film, list-all(-full), mobile-portfolio-home
+  (project cards) and the "Next project" card on every detail page.
+  Cause: the screenshot environment could not connect to img.youtube.com
+  (ERR_TUNNEL_CONNECTION_FAILED) – a limit of the capture machine, not a bug
+  on the site.
+- Minor YouTube player extras inside the embed (channel avatar from
+  yt3.ggpht.com, icons from www.gstatic.com, a script from www.google.com)
+  were also blocked; the player and poster frame still display.
