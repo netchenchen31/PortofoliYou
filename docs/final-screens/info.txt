@@ -49,3 +49,11 @@ Still not loading (blank/broken image box in the screenshot):
 - Minor YouTube player extras inside the embed (channel avatar from
   yt3.ggpht.com, icons from www.gstatic.com, a script from www.google.com)
   were also blocked; the player and poster frame still display.
+
+Retake 3 (2026-12-07) – YouTube thumbnails
+Retook portfolio-home, list-film, list-all, list-all-full, mobile-portfolio-home,
+detail-hiring, detail-collab, detail-hiring-432 and mobile-detail. During
+capture, requests to img.youtube.com were answered with the same image from
+i.ytimg.com (YouTube's other thumbnail host), because the capture machine
+cannot reach img.youtube.com. The live site itself was not changed.
+Result: both thumbnails (4:32, TO/DAY) now show; 0 broken images on these pages.
