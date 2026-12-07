@@ -16,7 +16,8 @@ export default function AboutPage() {
         <Avatar />
         <div className="flex flex-col gap-3">
           <p className="text-xs font-medium tracking-widest text-stone-500 uppercase dark:text-stone-400">About me</p>
-          <h1 className="text-4xl font-bold tracking-tight">{PROFILE.name}</h1>
+          <h1 className="text-4xl font-bold tracking-tight">{PROFILE.fullName}</h1>
+          <p className="-mt-1 text-stone-500 dark:text-stone-400">a.k.a. {PROFILE.nickname}</p>
           <p className="text-lg text-stone-600 dark:text-stone-400">{PROFILE.headline}</p>
           <p className="max-w-2xl leading-relaxed text-stone-700 dark:text-stone-300">{PROFILE.bio}</p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
@@ -54,9 +55,11 @@ export default function AboutPage() {
         </Card>
 
         <div className="flex flex-col gap-6">
-          <Card icon={BriefcaseBusiness} title="Experience">
-            <Timeline items={PROFILE.experience} />
-          </Card>
+          {PROFILE.experience.length > 0 && (
+            <Card icon={BriefcaseBusiness} title="Experience">
+              <Timeline items={PROFILE.experience} />
+            </Card>
+          )}
           <Card icon={GraduationCap} title="Education">
             <Timeline items={PROFILE.education} />
           </Card>
@@ -78,14 +81,14 @@ function Card({ icon: Icon, title, children }: { icon: LucideIcon; title: string
 }
 
 // A list of entries (job or school) with a title, place, period and optional detail.
-function Timeline({ items }: { items: { title: string; place: string; period: string; detail?: string }[] }) {
+function Timeline({ items }: { items: { title: string; place: string; period?: string; detail?: string }[] }) {
   return (
     <ol className="flex flex-col divide-y divide-stone-200 dark:divide-stone-800">
       {items.map((item) => (
-        <li key={item.title + item.period} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
+        <li key={item.title + item.place} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
           <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
             <h3 className="font-semibold">{item.title}</h3>
-            <span className="shrink-0 text-sm text-stone-500 dark:text-stone-400">{item.period}</span>
+            {item.period && <span className="shrink-0 text-sm text-stone-500 dark:text-stone-400">{item.period}</span>}
           </div>
           <p className="text-sm text-stone-600 dark:text-stone-400">{item.place}</p>
           {item.detail && <p className="text-sm text-stone-700 dark:text-stone-300">{item.detail}</p>}

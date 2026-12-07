@@ -1,9 +1,11 @@
 // Your personal details, shown on Home and About.
 // This is NOT in the database (the schema only stores projects and contact
-// messages), so you change it by editing this file. Replace the sample text.
+// messages), so you change it by editing this file.
 
 export const PROFILE = {
-  name: "Nethania",
+  name: "Nethania", // short name: "Hi, I'm Nethania." on Home, initials, link previews
+  fullName: "Nethania Chenliasari Lovpinna",
+  nickname: "Chenchen",
   headline: "Filmmaker · Animator · Designer · Researcher",
   intro: "A visual storyteller across film, animation, design, and more.",
   heroImage: "/dummy/hero.svg", // big photo at the top of Home (image link)
@@ -11,51 +13,33 @@ export const PROFILE = {
 
   // About page
   bio:
-    "I'm a multidisciplinary creative studying [your programme] at [your university]. " +
-    "I like projects where research and storytelling meet — from short documentaries " +
-    "to animated loops and visual identities.",
-  skills: [
-    "Directing",
-    "Video editing",
-    "2D animation",
-    "3D animation",
-    "Graphic design",
-    "Social media content",
-    "User research",
-  ],
-  experience: [
-    {
-      title: "Video Editor (Freelance)",
-      place: "Various clients",
-      period: "2024 – now",
-      detail: "Editing short-form and documentary videos.",
-    },
-    {
-      title: "Design Intern",
-      place: "Sample Studio",
-      period: "Jun – Aug 2024",
-      detail: "Created social media templates and event posters.",
-    },
-  ],
+    "I'm Nethania Chenliasari Lovpinna, Chenchen to most people: an Indonesian visual " +
+    "storyteller based in Korea. I study Visual Contents (Film, Animation and VFX) at " +
+    "Dongseo University, and I work across film, animation, design, content creation " +
+    "and research. Same work, different perspectives: tell me what brings you here and " +
+    "I'll show you what matters to you.",
+  // TODO(owner): replace with your real skills (e.g. from LinkedIn)
+  skills: ["Filmmaking", "Animation", "VFX", "Design", "Content creation", "Research"],
+  // TODO(owner): add your jobs, internships, clubs or volunteer work.
+  // Each one: { title, place, period, detail }. While empty, the Experience box is hidden.
+  experience: [] as { title: string; place: string; period?: string; detail?: string }[],
   education: [
     {
-      title: "Bachelor of [Your Programme]",
-      place: "[Your University]",
-      period: "2022 – now",
+      title: "Visual Contents (Film, Animation and VFX)",
+      place: "Dongseo University, Busan, Korea",
+      period: "", // TODO(owner): e.g. "2023 – now"
     },
   ],
   // Link to your CV, e.g. a Google Drive "Anyone with the link" PDF.
   // Leave as null to show "CV coming soon" instead of the download button.
   cvUrl: null as string | null,
 
-  // Shown in the footer on every page. Fill in the ones you use; any left as
-  // null are hidden. Write full links, e.g. "https://instagram.com/yourname".
-  email: null as string | null, // e.g. "you@example.com"
+  // Shown in the footer on every page. Any link left as null is hidden.
+  email: "nethaniachenliasari31@gmail.com" as string | null,
   links: [
-    { label: "Instagram", url: null as string | null },
-    { label: "LinkedIn", url: null as string | null },
-    { label: "YouTube", url: null as string | null },
-    { label: "Behance", url: null as string | null },
+    { label: "Instagram", url: "https://www.instagram.com/netchenchen" as string | null },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/netchenchen" as string | null },
+    { label: "YouTube", url: "https://www.youtube.com/@netchenchen" as string | null },
   ],
 };
 

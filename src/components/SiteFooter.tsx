@@ -50,7 +50,7 @@ export default function SiteFooter() {
             )}
           </ul>
           <p className="text-sm text-stone-500 dark:text-stone-400">
-            © {new Date().getFullYear()} {PROFILE.name} · PortofoliYou
+            © {new Date().getFullYear()} {PROFILE.fullName} · PortofoliYou
           </p>
         </div>
       </div>
