@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, Download, GraduationCap, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowRight, Award, BriefcaseBusiness, Download, GraduationCap, Languages, Sparkles, type LucideIcon } from "lucide-react";
 import Avatar from "@/components/Avatar";
 import { PROFILE } from "@/lib/profile";
 
@@ -43,16 +43,39 @@ export default function AboutPage() {
       </section>
 
       <div className="grid items-start gap-6 lg:grid-cols-[2fr_3fr]">
-        {/* ---------- Skills ---------- */}
-        <Card icon={Sparkles} title="Skills">
-          <ul className="flex flex-wrap gap-2">
-            {PROFILE.skills.map((skill) => (
-              <li key={skill} className="rounded-lg bg-[#efe8dc] px-3 py-1.5 text-sm dark:bg-stone-800">
-                {skill}
-              </li>
-            ))}
-          </ul>
-        </Card>
+        {/* ---------- Left: skills, awards, languages ---------- */}
+        <div className="flex flex-col gap-6">
+          <Card icon={Sparkles} title="Skills">
+            <ul className="flex flex-wrap gap-2">
+              {PROFILE.skills.map((skill) => (
+                <li key={skill} className="rounded-lg bg-[#efe8dc] px-3 py-1.5 text-sm dark:bg-stone-800">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </Card>
+          {PROFILE.awards.length > 0 && (
+            <Card icon={Award} title="Awards & recognition">
+              <ul className="flex flex-col gap-2 text-sm text-stone-700 dark:text-stone-300">
+                {PROFILE.awards.map((a) => (
+                  <li key={a} className="flex gap-2">
+                    <span aria-hidden className="text-[#b4633b]">★</span>
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+          <Card icon={Languages} title="Languages">
+            <ul className="flex flex-wrap gap-2">
+              {PROFILE.languages.map((l) => (
+                <li key={l} className="rounded-lg bg-[#efe8dc] px-3 py-1.5 text-sm dark:bg-stone-800">
+                  {l}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </div>
 
         <div className="flex flex-col gap-6">
           {PROFILE.experience.length > 0 && (
