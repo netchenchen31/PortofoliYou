@@ -253,7 +253,7 @@ And today, December 8th, is the final presentation.`);
   card(s, 0.5, 3.75, 9.0, 1.2, C.accent2);
   txt(s, [
     { text: "Why these tools? ", options: { bold: true } },
-    { text: "All have free tiers, need no server to maintain, and update the live site without a redeploy when a creator edits content. Code lives in GitHub; database changes are numbered SQL files (001–004) so every step can be repeated." },
+    { text: "All have free tiers, need no server to maintain, and update the live site without a redeploy when a creator edits content. Code lives in GitHub; database changes are numbered SQL files (001–005) so every step can be repeated." },
   ], { x: 0.75, y: 3.92, w: 8.5, h: 0.9, fontSize: 12.5, color: C.text1, valign: "middle" });
   s.addNotes(`A bit about the technology.
 Visitors and creators use any browser. The website is built with Next.js and Tailwind CSS and hosted on Vercel. Every time I push code to GitHub, Vercel deploys it automatically.
@@ -297,7 +297,7 @@ But the decisions were mine: the visitor flow, the design, turning it into a pla
   s = pres.addSlide({ masterName: "Content", sectionTitle: S2 });
   kicker(s, "Final development results");
   s.addText("From personal portfolio to live platform", { placeholder: "title" });
-  const nums = [["4 / 4", "completion tests passed on the live site"], ["15", "screens: 6 platform + 7 portfolio + 2 dashboard forms"], ["4", "database updates, run once each"], ["24", "commits from setup to launch"]];
+  const nums = [["4 / 4", "completion tests passed on the live site"], ["15", "screens: 6 platform + 7 portfolio + 2 dashboard forms"], ["5", "database updates, run once each"], ["24", "commits from setup to launch"]];
   for (let i = 0; i < 4; i++) {
     const x = 0.5 + i * 2.28;
     card(s, x, 1.3, 2.12, 1.45, C.background1, "stat");
@@ -316,7 +316,7 @@ But the decisions were mine: the visitor flow, the design, turning it into a pla
     x: 0.5, y: 2.95, w: 9.0, colW: [1.9, 2.8, 4.3], rowH: 0.34, fontSize: 11, border: { type: "solid", color: HEX.accent6, pt: 0.5 }, margin: [0.03, 0.1, 0.03, 0.1], valign: "middle", objectName: "midterm-vs-final",
   });
   s.addNotes(`Here are the final results at a glance.
-All four completion tests passed on the live site. There are fifteen screens in total, four database updates, and twenty-four commits.
+All four completion tests passed on the live site. There are fifteen screens in total, five database updates, and twenty-four commits.
 The table shows what changed since the midterm. At the midterm, only I could use it. Now anyone can sign up. Instead of one admin account, every user has their own dashboard. Images can now be uploaded directly, not only linked. The profile is real and editable. And I added security and polish: security headers, a spam trap on the contact form, a friendly 404 page, loading screens and link previews.`);
 
   // 9. Visitor flow
@@ -389,7 +389,7 @@ And when creators look at their own portfolio while logged in, the site recognis
   s.addText("Everything in scope is built and tested", { placeholder: "title" });
   const ft = [
     ["Area", "Implemented", "Status"],
-    ["Visitor flow", "Purpose choice, category picker, filtered list, edit selection, empty state", "Live"],
+    ["Visitor flow", "Purpose choice, category picker (incl. creators' own categories), filtered list, empty state", "Live"],
     ["Project detail", "Recruiter / collaborator panels, video embed, gallery, next project, not-found page", "Live"],
     ["About & Contact", "Profile, skills, experience, education, CV; form with inline errors and confirmation", "Live"],
     ["Accounts", "Sign up, log in, log out, onboarding with username rules", "Live"],

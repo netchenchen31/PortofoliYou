@@ -8,6 +8,7 @@ import {
   GraduationCap,
   PenTool,
   SquarePlay,
+  Tag,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -30,3 +31,6 @@ export const CATEGORY_ICONS: Record<Category | "Other", LucideIcon> = {
   Research: FileText,
   Other: Ellipsis,
 };
+
+// A creator's own category (added with "Other" in the project form)
+export const CUSTOM_CATEGORY_ICON: LucideIcon = Tag;

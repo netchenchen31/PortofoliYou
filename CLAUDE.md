@@ -58,6 +58,9 @@ Next.js (App Router, TypeScript, `src/`) · Tailwind CSS · Supabase (Postgres +
   Detail view varies by purpose (Recruiters / Collaborators panels) — see `src/lib/purposes.ts`.
 - Home: intro, profile, category selector → Projects filtered; featured projects (`featured = true`).
 - Projects: show project if selected category ∈ project.category. Friendly empty state.
+- Categories: 5 standard + up to 3 of the creator's own per project ("Other" in the form,
+  comma-separated; `cleanCategories` in `types.ts`; DB rule `updates/005_custom_categories.sql`).
+  /interests and the Work chips show the standard ones plus that creator's own.
 - Project Detail: all fields; media is an external link (YouTube/Vimeo/Drive); if invalid,
   show thumbnail only. Not-found state with link back to Projects.
 - About: profile, skills, experience, education, CV download link.

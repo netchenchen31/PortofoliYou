@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { CATEGORY_ICONS } from "@/components/icons";
-import { CATEGORIES } from "@/lib/types";
+import { CATEGORY_ICONS, CUSTOM_CATEGORY_ICON } from "@/components/icons";
+import { getProjects } from "@/lib/projects";
+import { profileOrNotFound } from "@/lib/profiles";
+import { isStandardCategory, portfolioCategories } from "@/lib/types";
 import { findPurpose } from "@/lib/purposes";
 
 export const metadata: Metadata = { title: "Choose a type of work" };
@@ -11,8 +13,8 @@ export const metadata: Metadata = { title: "Choose a type of work" };
 // Step 2 (hiring & collaborator): "What type of work are you interested in?"
 // One tap on a card opens the matching projects — no extra "Show" button.
 export default async function InterestsPage({ params, searchParams }: PageProps<"/[username]/interests">) {
-  const { username } = await params;
-  const base = `/${username}`;
+  const profile = await profileOrNotFound((await params).username);
+  const base = `/${profile.username}`;
   const { purpose: purposeId } = await searchParams;
   const purpose = findPurpose(purposeId);
   if (!purpose) redirect(base); // no purpose chosen yet → back to this portfolio's home
@@ -35,12 +37,13 @@ export default async function InterestsPage({ params, searchParams }: PageProps<
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {CATEGORIES.map((c) => {
-          const Icon = CATEGORY_ICONS[c];
+        {/* the five standard categories, then this creator's own ones */}
+        {portfolioCategories(await getProjects(profile.id)).map((c) => {
+          const Icon = isStandardCategory(c) ? CATEGORY_ICONS[c] : CUSTOM_CATEGORY_ICON;
           return (
             <Link key={c} href={{ pathname: `${base}/projects`, query: { purpose: purpose.id, category: c } }} className={card}>
               <Icon aria-hidden className="h-6 w-6" />
-              {c}
+              <span className="text-center">{c}</span>
             </Link>
           );
         })}

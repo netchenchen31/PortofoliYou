@@ -92,7 +92,7 @@ Now the second part: the final development results and the current service statu
 
 Here are the final results at a glance.
 
-All four completion tests passed on the live site. There are fifteen screens in total, four database updates, and twenty-four commits.
+All four completion tests passed on the live site. There are fifteen screens in total, five database updates, and twenty-four commits.
 
 The table shows what changed since the midterm. At the midterm, only I could use it. Now anyone can sign up. Instead of one admin account, every user has their own dashboard. Images can now be uploaded directly, not only linked. The profile is real and editable. And I added security and polish: security headers, a spam trap on the contact form, a friendly 404 page, loading screens and link previews.
 

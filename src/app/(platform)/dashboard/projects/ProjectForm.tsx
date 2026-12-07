@@ -3,8 +3,8 @@
 // Add / edit project form. Used by /dashboard/projects/new and /dashboard/projects/<id>/edit.
 
 import Link from "next/link";
-import { startTransition, useActionState } from "react";
-import { CATEGORIES, type Project } from "@/lib/types";
+import { startTransition, useActionState, useState } from "react";
+import { CATEGORIES, MAX_CUSTOM_CATEGORIES, isStandardCategory, type Project } from "@/lib/types";
 import { saveProject } from "../actions";
 import { emptyProjectFormState, type ProjectField } from "../state";
 import { ImageInput, ImageListInput } from "../ImageInputs";
@@ -13,6 +13,9 @@ import { inputClass, primaryButton, secondaryButton } from "../ui";
 export default function ProjectForm({ project, userId }: { project?: Project; userId: string }) {
   const [state, formAction, pending] = useActionState(saveProject, emptyProjectFormState);
   const errors = state.errors;
+  // "Other": the creator's own categories, typed in a box (comma-separated)
+  const ownCategories = (project?.category ?? []).filter((c) => !isStandardCategory(c)).join(", ");
+  const [other, setOther] = useState(ownCategories !== "");
 
   const error = (field: ProjectField) =>
     errors[field] && (
@@ -59,7 +62,20 @@ export default function ProjectForm({ project, userId }: { project?: Project; us
               {c}
             </label>
           ))}
+          <label className="flex items-center gap-2">
+            <input type="checkbox" name="other" checked={other} onChange={(e) => setOther(e.target.checked)} className="h-4 w-4" />
+            Other
+          </label>
         </div>
+        {other && (
+          <div className="flex flex-col gap-1">
+            <label htmlFor="other_categories" className="text-sm text-stone-600 dark:text-stone-400">
+              Your own categories, separated by commas (up to {MAX_CUSTOM_CATEGORIES}), e.g. Photography, Game Design
+            </label>
+            <input id="other_categories" name="other_categories" defaultValue={ownCategories} maxLength={100}
+              autoFocus={!ownCategories} placeholder="Photography" className={inputClass} />
+          </div>
+        )}
         {error("category")}
       </fieldset>
 

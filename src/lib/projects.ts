@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { connection } from "next/server";
 import { supabase } from "./supabase";
-import type { Category, Project } from "./types";
+import type { Project } from "./types";
 
 // Reading projects from the database. Every function first calls connection(),
 // which tells Next.js to fetch fresh data on every visit — so an edit in the
@@ -22,7 +22,7 @@ function query(ownerId: string) {
 
 // One owner's projects: all of them (no categories given), or those tagged
 // with ANY of `categories`
-export async function getProjects(ownerId: string, categories: Category[] = []): Promise<Project[]> {
+export async function getProjects(ownerId: string, categories: string[] = []): Promise<Project[]> {
   await connection();
   const { data, error } = categories.length
     ? await query(ownerId).overlaps("category", categories)

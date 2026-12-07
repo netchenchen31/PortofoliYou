@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Category, Project } from "@/lib/types";
+import type { Project } from "@/lib/types";
 import type { PurposeId } from "@/lib/purposes";
 
 // One project tile: thumbnail (+ duration), title, tags, short description.
@@ -15,7 +15,7 @@ export default function ProjectCard({
   project: Project;
   username: string; // whose portfolio this card is shown in
   purpose?: PurposeId;
-  categories?: Category[];
+  categories?: string[];
 }) {
   const query = new URLSearchParams();
   if (purpose) query.set("purpose", purpose);

@@ -7,7 +7,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { CATEGORIES, type Category } from "@/lib/types";
+import { MAX_CATEGORY_LENGTH, MAX_CUSTOM_CATEGORIES, cleanCategories, isStandardCategory } from "@/lib/types";
 import { requireProfile, supabaseAuth } from "@/lib/supabase-server";
 import type { LoginState, ProjectFormState } from "./state";
 
@@ -83,10 +83,11 @@ export async function saveProject(
   const project = {
     title: text("title"),
     year: Number(text("year")),
-    category: formData
-      .getAll("category")
-      .map(String)
-      .filter((c): c is Category => (CATEGORIES as readonly string[]).includes(c)),
+    // Ticked standard categories + the creator's own ("Other", comma-separated)
+    category: cleanCategories([
+      ...formData.getAll("category").map(String).filter(isStandardCategory),
+      ...(formData.get("other") === "on" ? commaList("other_categories") : []),
+    ]),
     thumbnail: text("thumbnail"),
     description: text("description"),
     role: optional("role"),
@@ -109,7 +110,14 @@ export async function saveProject(
   // Save is blocked until these are fixed
   const errors: ProjectFormState["errors"] = {};
   if (!project.title) errors.title = "Title is required.";
-  if (project.category.length === 0) errors.category = "Pick at least one category.";
+  const custom = project.category.filter((c) => !isStandardCategory(c));
+  if (formData.get("other") === "on" && commaList("other_categories").length === 0)
+    errors.category = "Type your own category next to \"Other\", or untick it.";
+  else if (project.category.length === 0) errors.category = "Pick at least one category.";
+  else if (custom.length > MAX_CUSTOM_CATEGORIES)
+    errors.category = `You can add up to ${MAX_CUSTOM_CATEGORIES} of your own categories.`;
+  else if (custom.some((c) => c.length > MAX_CATEGORY_LENGTH))
+    errors.category = `Keep each category under ${MAX_CATEGORY_LENGTH} characters.`;
   if (!project.description) errors.description = "Description is required.";
   if (!Number.isInteger(project.year) || project.year < 1900 || project.year > 2100)
     errors.year = "Enter a year between 1900 and 2100.";

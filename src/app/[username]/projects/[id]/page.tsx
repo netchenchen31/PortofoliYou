@@ -19,7 +19,7 @@ import { getProject, getProjects } from "@/lib/projects";
 import { getProfile, profileOrNotFound } from "@/lib/profiles";
 import { toEmbedUrl } from "@/lib/media";
 import { findPurpose, type PurposeId } from "@/lib/purposes";
-import { CATEGORIES, type Category, type Project } from "@/lib/types";
+import { categoriesFromUrl, type Project } from "@/lib/types";
 
 // Tab title + link preview for this project (its own title, summary and thumbnail)
 export async function generateMetadata({ params }: PageProps<"/[username]/projects/[id]">): Promise<Metadata> {
@@ -62,9 +62,7 @@ export default async function ProjectDetailPage({ params, searchParams }: PagePr
 
   // "Next project": the one after this in the same list the visitor came
   // from (same categories, newest first), going round to the start at the end
-  const chosen = [category ?? []]
-    .flat()
-    .filter((c): c is Category => (CATEGORIES as readonly string[]).includes(c));
+  const chosen = categoriesFromUrl(category);
   const list = await getProjects(profile.id, chosen);
   const here = list.findIndex((p) => p.id === project.id);
   const next = list.length > 1 ? list[(here + 1) % list.length] : null;

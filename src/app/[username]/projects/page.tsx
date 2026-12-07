@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, SquarePen } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
-import { CATEGORIES, type Category, type Project } from "@/lib/types";
+import { categoriesFromUrl, portfolioCategories, type Project } from "@/lib/types";
 import { getProjects } from "@/lib/projects";
 import { profileOrNotFound } from "@/lib/profiles";
 import { findPurpose, type PurposeId } from "@/lib/purposes";
@@ -18,10 +18,8 @@ export default async function ProjectsPage({ params, searchParams }: PageProps<"
   const { category, purpose: purposeId } = await searchParams;
   const purpose = findPurpose(purposeId);
 
-  // Only keep the five known categories; none = show all
-  const selected = [category ?? []]
-    .flat()
-    .filter((c): c is Category => (CATEGORIES as readonly string[]).includes(c));
+  // Categories from the address (standard or the creator's own); none = show all
+  const selected = categoriesFromUrl(category);
 
   const projects = await getProjects(profile.id, selected); // newest first
   const list = <ProjectGrid projects={projects} selected={selected} purpose={purpose?.id} username={profile.username} />;
@@ -67,7 +65,7 @@ export default async function ProjectsPage({ params, searchParams }: PageProps<"
       <h1 className="text-3xl font-bold">{selected.length ? `${selected.join(", ")} projects` : "All work"}</h1>
       <nav aria-label="Filter by category" className="flex flex-wrap gap-2">
         <Link href={`${base}/projects`} className={`${chip} ${selected.length ? chipOff : chipOn}`}>All</Link>
-        {CATEGORIES.map((c) => (
+        {portfolioCategories(await getProjects(profile.id)).map((c) => (
           <Link
             key={c}
             href={{ pathname: `${base}/projects`, query: { category: c } }}
@@ -94,7 +92,7 @@ function Shell({ base, children }: { base: string; children: React.ReactNode }) 
   );
 }
 
-function ProjectGrid({ projects, selected, purpose, username }: { projects: Project[]; selected: Category[]; purpose?: PurposeId; username: string }) {
+function ProjectGrid({ projects, selected, purpose, username }: { projects: Project[]; selected: string[]; purpose?: PurposeId; username: string }) {
   if (projects.length > 0) {
     return (
       <div className="flex flex-col gap-4">
